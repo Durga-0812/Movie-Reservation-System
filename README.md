@@ -1,4 +1,4 @@
-Hi, This is a Movie Reservation System. I have used React for frontend, Django for backend development and for database I used MySQL Workbench.
+Hi, This is a Movie Reservation System. I have used React.js for frontend, Django for backend development and for database I used MySQL Workbench.
 
 This is the Home Page of the application
 
