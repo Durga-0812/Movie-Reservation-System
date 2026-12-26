@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://movie-reservation-system-backend-7b5g.onrender.com/api";
 
 function BookingHistory() {
   const navigate = useNavigate();
@@ -64,7 +64,6 @@ function BookingHistory() {
       );
 
       alert("Booking cancelled successfully!");
-
       fetchBookings();
 
     } catch (error) {
@@ -80,24 +79,17 @@ function BookingHistory() {
 
   return (
     <div className="history-container">
-
       <h1>My Booking History</h1>
 
       {bookings.length === 0 ? (
         <p>No bookings found.</p>
       ) : (
-
         <div className="history-list">
-
           {bookings.map(booking => (
-
             <div className="history-card" key={booking.id}>
-
               <h2>{booking.movie_name}</h2>
 
-              <p>
-                <strong>Booking ID:</strong> {booking.id}
-              </p>
+              <p><strong>Booking ID:</strong> {booking.id}</p>
 
               <p>
                 <strong>Seats:</strong>{" "}
@@ -112,8 +104,7 @@ function BookingHistory() {
               </p>
 
               <p>
-                <strong>Total Amount:</strong>{" "}
-                ₹{booking.total_amount}
+                <strong>Total Amount:</strong> ₹{booking.total_amount}
               </p>
 
               <p>
@@ -128,23 +119,17 @@ function BookingHistory() {
               </p>
 
               {booking.status === "CONFIRMED" && (
-
                 <button
                   className="cancel-button"
                   onClick={() => cancelBooking(booking.id)}
                 >
                   Cancel Booking
                 </button>
-
               )}
-
             </div>
-
           ))}
-
         </div>
       )}
-
     </div>
   );
 }

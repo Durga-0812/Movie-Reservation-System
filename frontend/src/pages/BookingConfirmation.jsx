@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import axios from "axios";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://movie-reservation-system-backend-7b5g.onrender.com/api";
 
 function BookingConfirmation() {
   const location = useLocation();

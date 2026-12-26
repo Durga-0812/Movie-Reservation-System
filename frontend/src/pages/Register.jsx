@@ -12,6 +12,7 @@ function Register() {
   });
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -23,21 +24,61 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setLoading(true);
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/register/",
-        formData
+        "https://movie-reservation-system-backend-7b5g.onrender.com/api/register/",
+        formData,
+        {
+          headers: {
+            "Content-Type": "application/json"
+          }
+        }
       );
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("username", response.data.username);
-      localStorage.setItem("user_id", response.data.user_id);
+      if (response.data.token) {
+        localStorage.setItem("token", response.data.token);
+      }
+
+      if (response.data.username) {
+        localStorage.setItem("username", response.data.username);
+      }
+
+      if (response.data.user_id) {
+        localStorage.setItem("user_id", response.data.user_id);
+      }
 
       alert("Registration successful!");
       navigate("/");
+
     } catch (error) {
-      setError(error.response?.data?.error || "Registration failed");
+      console.error("Registration Error:", error);
+
+      if (error.response) {
+        const data = error.response.data;
+
+        if (typeof data === "string") {
+          setError(data);
+        } else {
+          setError(
+            data.error ||
+            data.detail ||
+            data.username?.[0] ||
+            data.email?.[0] ||
+            data.password?.[0] ||
+            JSON.stringify(data) ||
+            "Registration failed"
+          );
+        }
+      } else {
+        setError(
+          "Unable to connect to the server. Please try again."
+        );
+      }
+
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -46,16 +87,22 @@ function Register() {
       <div className="auth-card">
 
         <h1>Create Account</h1>
+
         <p className="auth-subtitle">
           Join MovieBook and book your favourite movies.
         </p>
 
-        {error && <div className="auth-error">{error}</div>}
+        {error && (
+          <div className="auth-error">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
 
           <div className="form-group">
             <label>Username</label>
+
             <input
               type="text"
               name="username"
@@ -68,6 +115,7 @@ function Register() {
 
           <div className="form-group">
             <label>Email Address</label>
+
             <input
               type="email"
               name="email"
@@ -80,6 +128,7 @@ function Register() {
 
           <div className="form-group">
             <label>Password</label>
+
             <input
               type="password"
               name="password"
@@ -87,18 +136,23 @@ function Register() {
               value={formData.password}
               onChange={handleChange}
               required
-              minLength="8"
+              minLength={8}
             />
           </div>
 
-          <button type="submit" className="auth-submit">
-            Create Account
+          <button
+            type="submit"
+            className="auth-submit"
+            disabled={loading}
+          >
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
 
         </form>
 
         <p className="auth-footer">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account?{" "}
+          <Link to="/login">Login</Link>
         </p>
 
       </div>

@@ -3,7 +3,7 @@ import { useParams, useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import "./SeatSelection.css";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://movie-reservation-system-backend-7b5g.onrender.com/api";
 
 function SeatSelection() {
   const { movieId } = useParams();

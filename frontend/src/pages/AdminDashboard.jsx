@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://movie-reservation-system-backend-7b5g.onrender.com/api";
 
 function AdminDashboard() {
   const [stats, setStats] = useState({});
@@ -41,7 +41,6 @@ function AdminDashboard() {
 
   return (
     <div className="admin-dashboard">
-
       <div className="admin-header">
         <div>
           <h1>Admin Dashboard</h1>
@@ -54,7 +53,6 @@ function AdminDashboard() {
       {error && <div className="admin-error">{error}</div>}
 
       <div className="admin-stats">
-
         <div className="stat-card users-card">
           <div className="stat-icon">👥</div>
           <div>
@@ -86,7 +84,6 @@ function AdminDashboard() {
             <h2>₹{stats.total_revenue ?? 0}</h2>
           </div>
         </div>
-
       </div>
 
       <div className="admin-section">
@@ -180,7 +177,6 @@ function AdminDashboard() {
           </table>
         </div>
       </div>
-
     </div>
   );
 }

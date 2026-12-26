@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import MovieCard from "../components/MovieCard";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://movie-reservation-system-backend-7b5g.onrender.com/api";
 
 function Home() {
   const [movies, setMovies] = useState([]);
@@ -11,10 +11,10 @@ function Home() {
   useEffect(() => {
     axios.get(`${API_URL}/movies/`)
       .then(response => {
-    console.log("API Response:", response.data);
-    setMovies(response.data);
-    setLoading(false);
-})
+        console.log("API Response:", response.data);
+        setMovies(response.data);
+        setLoading(false);
+      })
       .catch(error => {
         console.error("Error fetching movies:", error);
         setLoading(false);
