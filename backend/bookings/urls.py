@@ -82,26 +82,8 @@ urlpatterns = [
         name='login'
     ),
 
-    # Admin Dashboard APIs
-    path(
-        'admin/dashboard/',
-        views.admin_dashboard,
-        name='admin_dashboard'
-    ),
-
-    path(
-        'admin/users/',
-        views.admin_users,
-        name='admin_users'
-    ),
-
-    path(
-        'admin/bookings/',
-        views.admin_bookings,
-        name='admin_bookings'
-    ),
-
 ]
+
 if settings.DEBUG:
     urlpatterns += static(
         settings.MEDIA_URL,
